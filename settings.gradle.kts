@@ -14,3 +14,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "151-storage"
 include(":app")
+include(":core")
+include(":desktop")

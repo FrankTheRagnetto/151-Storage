@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icona della famiglia 151 (11/10/2026) -->
+<!-- Icona della famiglia 151 -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/icona_sfondo" />
     <foreground android:drawable="@drawable/icona_simbolo" />

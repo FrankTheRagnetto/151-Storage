@@ -142,7 +142,7 @@ w("pagina.html", """<!doctype html>
 <p>Immagine remota: <img src="https://example.com/remota.png" alt="remota bloccata" width="50"></p>
 <p id="js">JavaScript SPENTO (se leggi questo, lo script non è girato).</p>
 <script>document.getElementById('js').textContent = 'JavaScript ACCESO: lo script della pagina è girato.';
-fetch('https://example.com/spia').then(()=>document.title='RETE!').catch(()=>{});</script>
+fetch('https://example.com/spia').then(=>document.title='RETE!').catch(=>{});</script>
 <table border="1"><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></table>
 <p><a href="https://example.com">link esterno</a></p>
 </body></html>
@@ -169,7 +169,7 @@ w("evento.ics", "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//151//Viewer//IT\r\n
 eml = f"""From: =?UTF-8?Q?Mario_Rossi?= <mario@example.com>
 To: Anna <anna@example.com>
 Cc: luca@example.com
-Subject: =?UTF-8?B?{base64.b64encode('Prova email con allegato — è ok'.encode()).decode()}?=
+Subject: =?UTF-8?B?{base64.b64encode('Prova email con allegato — è ok'.encode).decode}?=
 Date: Tue, 29 Sep 2026 18:30:00 +0200
 MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary="MIX"
@@ -197,7 +197,7 @@ Content-Type: image/png
 Content-Transfer-Encoding: base64
 Content-ID: <img1>
 
-{base64.encodebytes(IMG).decode()}
+{base64.encodebytes(IMG).decode}
 --REL--
 
 --ALT--
@@ -207,7 +207,7 @@ Content-Type: text/plain; charset=utf-8; name="allegato.txt"
 Content-Disposition: attachment; filename="allegato.txt"
 Content-Transfer-Encoding: base64
 
-{base64.encodebytes('Questo è l\'allegato di testo.\n'.encode()).decode()}
+{base64.encodebytes('Questo è l\'allegato di testo.\n'.encode).decode}
 --MIX--
 """
 w("email.eml", eml.replace("\n", "\r\n"))
@@ -236,7 +236,7 @@ Content-Type: image/png
 Content-Transfer-Encoding: base64
 Content-Location: https://example.com/logo.png
 
-{base64.encodebytes(IMG).decode()}
+{base64.encodebytes(IMG).decode}
 ------MultipartBoundary--X--
 """
 w("pagina.mhtml", mht.replace("\n", "\r\n"))

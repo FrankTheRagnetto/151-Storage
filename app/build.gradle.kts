@@ -20,8 +20,8 @@ android {
         applicationId = "com.the151universe.storage"
         minSdk = 26
         targetSdk = 36
-        versionCode = 93
-        versionName = "0.10.52"
+        versionCode = 161
+        versionName = "0.11.19"
     }
     buildFeatures { buildConfig = true }
     // le prove sul PC usano un Context finto (cartella temporanea): i metodi Android non toccati rispondono «vuoto»
@@ -76,6 +76,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":core")) // le regole comuni col PC
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.webkit:webkit:1.12.1")
@@ -84,9 +85,16 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("androidx.viewpager2:viewpager2:1.1.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0") // tirare in giù = aggiorna (Docs, Cloud)
-    // un cloud vero con la chiave SSH (SFTP), come il PC e un altro apparecchio
+    // il cloud con la chiave SSH (SFTP), come il PC e un altro apparecchio
     implementation("com.github.mwiede:jsch:0.2.21")
-    // prove sul PC dei freni della batteria (Freni.kt): solo per `./gradlew testDebugUnitTest`, non nell'APK
+    // il profilo d'avvio (src/main/baseline-prof.txt) arriva sul telefono anche senza Play Store: il codice
+    // dell'app è già compilato al primo tocco (telefono di prova, Perfetto: il primo giro dopo un aggiornamento perdeva 40-60 ms a gesto)
+    implementation("androidx.profileinstaller:profileinstaller:1.4.1")
+    // il lettore di RIPIEGO per gli .avi fuori dai Samsung (Ripiego.kt, LettoreMedia3.kt). Solo motore +
+    // estrattori (AviExtractor): niente media3-ui, niente moduli di rete. Versione fissa, la stessa di 151 Art.
+    implementation("androidx.media3:media3-exoplayer:1.11.1")
+    implementation("androidx.media3:media3-extractor:1.11.1")
+    // prove sul PC dei freni della batteria (Freni.kt, #txf3): solo per `./gradlew testDebugUnitTest`, non nell'APK
     testImplementation("junit:junit:4.13.2")
     // le prove di Index e CrashLog leggono JSON veri sul PC (l'android.jar delle prove ha solo gusci vuoti)
     testImplementation("org.json:json:20231013")

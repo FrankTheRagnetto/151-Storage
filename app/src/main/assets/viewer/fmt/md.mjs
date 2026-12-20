@@ -43,7 +43,7 @@ export async function render({ root, bytes, util }) {
   const clean = util.sanitize(html, {
     FORBID_TAGS: ["style", "form", "input", "button", "textarea", "select", "iframe", "object", "embed", "video", "audio", "source"],
     ADD_ATTR: ["data-tex", "data-display", "data-embed", "data-target", "data-width"],
-  }, src => /^data:image\//i.test(src) ? src : null); // gli altri src li decide images(), dopo
+  }, src => /^data:image\//i.test(src) ? src: null); // gli altri src li decide images, dopo
   const art = el("article", { class: "md" });
   art.innerHTML = clean;
 

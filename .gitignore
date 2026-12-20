@@ -2,6 +2,8 @@
 .gradle/
 /build/
 /app/build/
+/core/build/
+/desktop/build/
 local.properties
 *.iml
 .idea/
@@ -25,3 +27,4 @@ tools/samples-real/
 keystore.properties
 google-services.json
 __pycache__/
+tools/mappa.json

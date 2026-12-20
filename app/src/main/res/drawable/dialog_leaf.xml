@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #sg06 onda 2: il foglio dei dialoghi del sistema (data, ora): acetato rialzato, filo seam, foglio 6 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="16dp">
+    <shape>
+        <solid android:color="@color/acetate_raised" />
+        <stroke android:width="1dp" android:color="@color/seam" />
+        <corners android:radius="@dimen/radius_leaf" />
+    </shape>
+</inset>

@@ -29,9 +29,9 @@
         <item name="colorSurfaceContainerHighest">@color/acetate_raised</item>
         <item name="colorOutline">@color/seam_strong</item>
         <item name="colorOutlineVariant">@color/seam</item>
-        <item name="colorControlHighlight">#1F7F735C</item>
+        <item name="colorControlHighlight">@color/ripple_ink</item>
         <item name="android:windowBackground">@color/board</item>
-        <item name="android:textColorHighlight">#66EBB21D</item>
+        <item name="android:textColorHighlight">@color/highlight_gold</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
 
@@ -68,6 +68,11 @@
         <item name="snackbarTextViewStyle">@style/Widget.Viewer.Snackbar.Text</item>
         <item name="snackbarButtonStyle">@style/Widget.Viewer.Snackbar.Action</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Viewer.Dialog</item>
+        <!-- i campi fatti nel codice (rinomina, nuova cartella, password, vai a pagina, cerca cartella): Archivo come il
+             resto, non il carattere di sistema. Solo gli EditText del sistema: i TextInputEditText hanno il loro stile -->
+        <item name="android:editTextStyle">@style/Viewer.Dialog.Field</item>
+        <item name="android:datePickerDialogTheme">@style/ThemeOverlay.Viewer.Picker</item>
+        <item name="android:timePickerDialogTheme">@style/ThemeOverlay.Viewer.Picker</item>
         <item name="textInputStyle">@style/Widget.Viewer.Search</item>
         <item name="circularProgressIndicatorStyle">@style/Widget.Material3.CircularProgressIndicator</item>
         <item name="android:progressBarStyle">@style/Widget.Viewer.Progress</item>
@@ -87,7 +92,7 @@
     <style name="TextAppearance.Viewer.Display" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="fontFamily">@font/archivo_condensed_bold</item>
         <item name="android:fontFamily">@font/archivo_condensed_bold</item>
-        <item name="android:textSize">27sp</item>
+        <item name="android:textSize">@dimen/text_display</item>
         <item name="android:letterSpacing">0.02</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
@@ -95,52 +100,52 @@
     <style name="TextAppearance.Viewer.Headline" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="fontFamily">@font/archivo_condensed_bold</item>
         <item name="android:fontFamily">@font/archivo_condensed_bold</item>
-        <item name="android:textSize">25sp</item>
+        <item name="android:textSize">@dimen/text_headline</item>
         <item name="lineHeight">29sp</item>
         <item name="android:letterSpacing">0.005</item>
     </style>
     <style name="TextAppearance.Viewer.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
         <item name="fontFamily">@font/archivo_bold</item>
         <item name="android:fontFamily">@font/archivo_bold</item>
-        <item name="android:textSize">22sp</item>
+        <item name="android:textSize">@dimen/text_title_large</item>
     </style>
     <style name="TextAppearance.Viewer.Title" parent="TextAppearance.Material3.TitleMedium">
         <item name="fontFamily">@font/archivo_semibold</item>
         <item name="android:fontFamily">@font/archivo_semibold</item>
-        <item name="android:textSize">17sp</item>
+        <item name="android:textSize">@dimen/text_title</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="TextAppearance.Viewer.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
         <item name="fontFamily">@font/archivo_semibold</item>
         <item name="android:fontFamily">@font/archivo_semibold</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">@dimen/text_title_small</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="TextAppearance.Viewer.Body" parent="TextAppearance.Material3.BodyLarge">
         <item name="fontFamily">@font/archivo_medium</item>
         <item name="android:fontFamily">@font/archivo_medium</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">@dimen/text_body</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <!-- le frasi dell'app: spiegazioni, dialoghi, messaggi -->
     <style name="TextAppearance.Viewer.Prose" parent="TextAppearance.Material3.BodyMedium">
         <item name="fontFamily">@font/garamond_regular</item>
         <item name="android:fontFamily">@font/garamond_regular</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">@dimen/text_prose</item>
         <item name="android:letterSpacing">0</item>
-        <item name="lineHeight">25sp</item>
+        <item name="lineHeight">@dimen/text_prose_line</item>
     </style>
     <!-- la voce della macchina: misure, date, percorsi, conteggi -->
     <style name="TextAppearance.Viewer.Meta" parent="TextAppearance.Material3.BodySmall">
         <item name="fontFamily">@font/mono_regular</item>
         <item name="android:fontFamily">@font/mono_regular</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">@dimen/text_meta</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="TextAppearance.Viewer.Label" parent="TextAppearance.Material3.LabelLarge">
         <item name="fontFamily">@font/archivo_semibold</item>
         <item name="android:fontFamily">@font/archivo_semibold</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">@dimen/text_label</item>
         <item name="android:letterSpacing">0.01</item>
         <item name="android:textAllCaps">false</item>
     </style>
@@ -148,30 +153,58 @@
     <style name="TextAppearance.Viewer.Tab" parent="TextAppearance.Material3.LabelLarge">
         <item name="fontFamily">@font/archivo_condensed_bold</item>
         <item name="android:fontFamily">@font/archivo_condensed_bold</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">@dimen/text_tab</item>
         <item name="android:letterSpacing">0.04</item>
         <item name="android:textAllCaps">true</item>
     </style>
     <style name="TextAppearance.Viewer.Badge" parent="TextAppearance.Material3.LabelSmall">
         <item name="fontFamily">@font/mono_medium</item>
         <item name="android:fontFamily">@font/mono_medium</item>
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">@dimen/text_badge</item>
         <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- #sg06 onda 2: i gradini che prima erano numeri scritti nel codice (Settings, Pickers, Crash, Upload, visore) -->
+    <!-- Garamond 16/22: la frase di un foglietto vuoto e le note sotto un elenco (PC: Testo.prosaPiccola) -->
+    <style name="TextAppearance.Viewer.Prose.Small">
+        <item name="android:textSize">@dimen/text_prose_small</item>
+        <item name="lineHeight">@dimen/text_prose_small_line</item>
+    </style>
+    <style name="TextAppearance.Viewer.Meta.Small">
+        <item name="android:textSize">@dimen/text_badge</item>
+    </style>
+    <style name="TextAppearance.Viewer.Meta.Large">
+        <item name="android:textSize">@dimen/text_meta_large</item>
+    </style>
+    <style name="TextAppearance.Viewer.Badge.Large">
+        <item name="android:textSize">@dimen/text_badge_large</item>
+    </style>
+    <!-- l'etichetta sotto le icone della barra in basso del visore -->
+    <style name="TextAppearance.Viewer.Label.Small">
+        <item name="android:textSize">@dimen/text_label_small</item>
+    </style>
+    <!-- i bottoni dei dialoghi e dei foglietti: condensato, maiuscolo, +0.04em (PC: BottoneDialogo) -->
+    <style name="TextAppearance.Viewer.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/archivo_condensed_bold</item>
+        <item name="android:fontFamily">@font/archivo_condensed_bold</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textAllCaps">true</item>
     </style>
 
     <!-- ===== forme ===== -->
     <style name="Shape.Viewer.Cut" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">4dp</item>
+        <item name="cornerSize">@dimen/radius_cut</item>
     </style>
     <style name="Shape.Viewer.Leaf" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">6dp</item>
+        <item name="cornerSize">@dimen/radius_leaf</item>
     </style>
     <style name="Shape.Viewer.Tab" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSizeTopLeft">6dp</item>
-        <item name="cornerSizeTopRight">6dp</item>
+        <item name="cornerSizeTopLeft">@dimen/radius_leaf</item>
+        <item name="cornerSizeTopRight">@dimen/radius_leaf</item>
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
@@ -210,7 +243,9 @@
         <item name="iconTint">@color/ink</item>
     </style>
     <style name="Widget.Viewer.Button.Text.Dialog" parent="Widget.Material3.Button.TextButton.Dialog">
-        <item name="android:textAppearance">@style/TextAppearance.Viewer.Label</item>
+        <item name="android:textAppearance">@style/TextAppearance.Viewer.Button</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:minHeight">@dimen/button_dialog_height</item>
         <item name="shapeAppearance">@style/Shape.Viewer.Cut</item>
         <item name="android:textColor">@color/ink</item>
     </style>
@@ -234,7 +269,7 @@
         <item name="tabIndicatorColor">@color/ink</item>
         <item name="tabIndicatorHeight">3dp</item>
         <item name="tabIndicatorFullWidth">false</item>
-        <item name="tabRippleColor">#1F7F735C</item>
+        <item name="tabRippleColor">@color/ripple_ink</item>
         <item name="tabMinWidth">96dp</item>
     </style>
     <style name="Widget.Viewer.Snackbar" parent="Widget.Material3.Snackbar">
@@ -296,14 +331,17 @@
         <item name="android:scaleType">center</item>
     </style>
 
-    <!-- dialoghi: un foglio di acetato, titolo Archivo, frase Garamond -->
+    <!-- dialoghi: un foglio di acetato, titolo Archivo Condensed, frase Garamond, bottoni maiuscoli (onda 2, il vestito
+         del PC: Pezzi.kt Dialogo/BottoneDialogo). Il bottone di conferma è inchiostro pieno; il rosso solo per ciò che non torna
+         indietro (Dialoghi.pericolo). Vale per TUTTI i MaterialAlertDialogBuilder dell'app, senza toccare chi li apre. -->
     <style name="ThemeOverlay.Viewer.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorSurface">@color/acetate_raised</item>
         <item name="colorSurfaceContainerHigh">@color/acetate_raised</item>
         <item name="shapeAppearanceOverlay">@style/Shape.Viewer.Leaf</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/Shape.Viewer.Leaf</item>
         <item name="materialAlertDialogTitleTextStyle">@style/Viewer.Dialog.Title</item>
         <item name="materialAlertDialogBodyTextStyle">@style/Viewer.Dialog.Body</item>
-        <item name="buttonBarPositiveButtonStyle">@style/Widget.Viewer.Button.Text.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Viewer.Button.Dialog</item>
         <item name="buttonBarNegativeButtonStyle">@style/Widget.Viewer.Button.Text.Dialog</item>
         <item name="buttonBarNeutralButtonStyle">@style/Widget.Viewer.Button.Text.Dialog</item>
         <item name="colorPrimary">@color/ink</item>
@@ -320,12 +358,56 @@
         <item name="android:textAppearance">@style/TextAppearance.Viewer.Body</item>
         <item name="android:textColor">@color/ink</item>
     </style>
+    <!-- Il titolo: il carattere e la grandezza scritti QUI, non solo nel textAppearance. Lo stile di Material per il titolo
+         discende da TextAppearance.AppCompat.Title (20 sp, carattere di sistema) e quelle voci, dirette, battevano il
+         textAppearance: sul telefono di prova «Rename» usciva condensato ma «Move «…» to the trash?» in Archivo largo. -->
     <style name="Viewer.Dialog.Title" parent="MaterialAlertDialog.Material3.Title.Text">
         <item name="android:textAppearance">@style/TextAppearance.Viewer.Headline</item>
+        <item name="fontFamily">@font/archivo_condensed_bold</item>
+        <item name="android:fontFamily">@font/archivo_condensed_bold</item>
+        <item name="android:textSize">@dimen/text_dialog_title</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">0.005</item>
         <item name="android:textColor">@color/ink</item>
     </style>
     <style name="Viewer.Dialog.Body" parent="MaterialAlertDialog.Material3.Body.Text">
         <item name="android:textAppearance">@style/TextAppearance.Viewer.Prose</item>
         <item name="android:textColor">@color/ink</item>
+    </style>
+    <style name="Viewer.Dialog.Field" parent="Widget.AppCompat.EditText">
+        <item name="android:textAppearance">@style/TextAppearance.Viewer.Body</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/ink_muted</item>
+    </style>
+    <!-- il bottone che conferma: inchiostro pieno, testo acetato, alto 40, taglio 4 -->
+    <style name="Widget.Viewer.Button.Dialog" parent="Widget.Material3.Button">
+        <item name="android:textAppearance">@style/TextAppearance.Viewer.Button</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="shapeAppearance">@style/Shape.Viewer.Cut</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+        <item name="android:minHeight">@dimen/button_dialog_height</item>
+        <item name="android:minWidth">64dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="backgroundTint">@color/ink</item>
+        <item name="android:textColor">@color/acetate</item>
+        <item name="rippleColor">@color/ripple_ink</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- i dialoghi del sistema (data e ora di «Fix the date»): stesso foglio, stesso inchiostro -->
+    <style name="ThemeOverlay.Viewer.Picker" parent="ThemeOverlay.Material3.Dialog">
+        <item name="android:windowBackground">@drawable/dialog_leaf</item>
+        <item name="android:colorAccent">@color/ink</item>
+        <item name="colorAccent">@color/ink</item>
+        <item name="colorPrimary">@color/ink</item>
+        <item name="android:colorBackground">@color/acetate_raised</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_muted</item>
+        <item name="android:buttonBarButtonStyle">@style/Widget.Viewer.Button.Text.Dialog</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Viewer.Button.Text.Dialog</item>
     </style>
 </resources>

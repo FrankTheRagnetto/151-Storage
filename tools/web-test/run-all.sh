@@ -1,5 +1,7 @@
 #!/bin/bash
 cd "$(dirname "$0")/../.."
+# i file di prova di run.mjs (out/, fuori da git) si fanno da soli se mancano: una copia pulita (il giro di notte) non li ha
+[ -f tools/web-test/out/text.pdf ] || bash tools/web-test/make-fixtures.sh >/tmp/vw-fixtures.log 2>&1 || { echo "FAIL file di prova delle pagine non fatti (/tmp/vw-fixtures.log)"; exit 1; }
 export PW_CORE="${PW_CORE:?set PW_CORE to the playwright-core folder of a local install, e.g. node_modules/playwright-core}"
 export CHROME="${CHROME:-$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux64/chrome 2>/dev/null | tail -1)}"
 # i campioni non stanno in git: si preparano qui la prima volta (servono gs, Pillow e la rete)

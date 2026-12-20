@@ -1,0 +1,11 @@
+# Profilo d'avvio di 151 Storage: tutto il codice dell'app e delle liste è caldo dal primo tocco.
+# Regole con i caratteri jolly (AGP le espande sul dex). Le librerie androidx portano i loro profili, uniti da AGP.
+HSPLcom/the151universe/storage/**->**(**)**
+Lcom/the151universe/storage/**;
+HSPLandroidx/recyclerview/widget/**->**(**)**
+Landroidx/recyclerview/widget/**;
+HSPLcom/google/android/material/chip/**->**(**)**
+HSPLcom/google/android/material/button/**->**(**)**
+HSPLandroidx/swiperefreshlayout/**->**(**)**
+HSPLandroidx/viewpager2/**->**(**)**
+HSPLkotlin/collections/**->**(**)**

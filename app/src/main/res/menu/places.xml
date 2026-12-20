@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La barra in alto di Docs, Media, Phone e Cloud: UN menu, gonfiato una volta. Cambiando posto si accende
+     il gruppo del posto (MainActivity.menuDelPosto); in selezione resta solo «Select all». Prima ogni posto aveva il
+     suo file e la barra si buttava e rifaceva, ricerca compresa, a ogni tocco su una linguetta (~10 ms). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/search" android:title="@string/search" android:icon="@drawable/ic_search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView" app:showAsAction="always|collapseActionView" />
+    <item android:id="@id/sel_all" android:title="@string/select_all" android:icon="@drawable/ic_select_all"
+        android:visible="false" app:showAsAction="ifRoom" />
+    <group android:id="@+id/g_docs">
+        <item android:id="@+id/action_rescan" android:title="@string/rescan" app:showAsAction="never" />
+        <item android:id="@+id/action_trash" android:title="@string/trash_title" app:showAsAction="never" />
+        <item android:id="@+id/action_clear" android:title="@string/clear_recents" app:showAsAction="never" />
+    </group>
+    <group android:id="@+id/g_photos">
+        <item android:id="@+id/ph_hidden" android:title="@string/albums_hidden" app:showAsAction="never" />
+    </group>
+    <group android:id="@+id/g_folders">
+        <item android:id="@+id/fd_new" android:title="@string/new_folder" android:icon="@drawable/ic_new_folder" app:showAsAction="never" />
+    </group>
+    <group android:id="@+id/g_cloud">
+        <item android:id="@+id/cl_new" android:title="@string/new_folder" android:icon="@drawable/ic_new_folder" app:showAsAction="never" />
+        <item android:id="@+id/cl_trash" android:title="@string/cloud_trash" app:showAsAction="never" />
+        <item android:id="@+id/cl_list" android:title="@string/cloud_list" app:showAsAction="never" />
+        <item android:id="@+id/cl_refresh" android:title="@string/rescan" app:showAsAction="never" />
+    </group>
+    <!-- anche da soli: un cloud Proton senza unità aperta ha solo questi due (g_proton) -->
+    <group android:id="@+id/g_account">
+        <item android:id="@+id/cl_account" android:title="@string/cloud_account" app:showAsAction="never" />
+        <item android:id="@+id/cl_disconnect" android:title="@string/cloud_disconnect" app:showAsAction="never" />
+    </group>
+    <!-- Sort mode non sta più qui ma nella riga del
+         conteggio, accanto al bottone della vista (activity_main.xml, sortModeBtn) -->
+    <!-- #cl12 Undo: l'ultimo gesto (cestino, sposta, rinomina, ✓, stella, date), anche dopo aver riaperto l'app.
+         #rd13 Redo alla sua destra («Undo left and redo right»): appaiono insieme, quello senza niente da fare è spento -->
+    <item android:id="@+id/undo" android:title="@string/undo" android:icon="@drawable/ic_undo" android:visible="false" app:showAsAction="always" />
+    <item android:id="@+id/redo" android:title="@string/redo" android:icon="@drawable/ic_redo" android:visible="false" app:showAsAction="always" />
+    <item android:id="@+id/action_settings" android:title="@string/settings" app:showAsAction="never" />
+</menu>

@@ -56,33 +56,87 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 android:layout_weight="1" />
 
             <!-- 48dp da toccare, 34dp da vedere (inset nel fondo): la riga non cambia aspetto -->
+            <!-- l'ordine è un'icona come la vista (la parola non ci stava più accanto a Sort mode:
+                 «10,194 photos · 3…»); il tocco dice l'ordine nuovo (StatusBar.attach), la descrizione lo dice sempre -->
+            <!-- DOWNLOAD
+                 della cartella del Cloud qui, solo icona (scaricata = ic_cloud_done); altrove sparisce (StatusBar.render) -->
+            <ImageButton
+                android:id="@+id/downloadBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/soft_button_icon"
+                android:contentDescription="@string/sel_download"
+                android:scaleType="center"
+                android:src="@drawable/ic_download"
+                android:visibility="gone"
+                app:tint="@color/ink" />
+
+            <!-- l'icona e sotto la parola
+                 dell'ordine di adesso (NEW, OLD, A–Z, SIZE, TYPE: Order.parola), sempre larga 48dp come la vista -->
             <LinearLayout
                 android:id="@+id/sortBtn"
-                android:layout_width="106dp"
+                android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:background="@drawable/soft_button_tall"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/soft_button_icon"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingHorizontal="10dp">
+                android:orientation="vertical">
 
                 <ImageView
                     android:id="@+id/sortIcon"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_sort"
                     app:tint="@color/ink" />
 
                 <TextView
-                    android:id="@+id/sortText"
-                    android:layout_width="0dp"
+                    android:id="@+id/sortWord"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
+                    android:layout_marginTop="1dp"
+                    android:importantForAccessibility="no"
+                    android:includeFontPadding="false"
                     android:singleLine="true"
+                    android:textAllCaps="true"
+                    android:textColor="@color/ink"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Sort mode qui, con la
+                 parola (stesso riquadro dei bottoni della riga); acceso = verde del giudice (StatusBar.sortMode) -->
+            <LinearLayout
+                android:id="@+id/sortModeBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/soft_button_tall"
+                android:clickable="true"
+                android:contentDescription="@string/sort_mode"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:visibility="invisible">
+
+                <ImageView
+                    android:id="@+id/sortModeIcon"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_smista"
+                    app:tint="@color/ink" />
+
+                <TextView
+                    android:id="@+id/sortModeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:singleLine="true"
+                    android:text="@string/sort_short"
                     android:textAllCaps="true"
                     android:textAppearance="@style/TextAppearance.Viewer.Meta"
                     android:textColor="@color/ink"
@@ -93,7 +147,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 android:id="@+id/viewBtn"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="4dp"
                 android:layout_marginEnd="-2dp"
                 android:background="@drawable/soft_button_icon"
                 android:scaleType="center"
@@ -229,15 +283,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                                     android:scrollbars="vertical" />
                                 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-                                <TextView
+                                <!-- #sg06 onda 2: il foglietto dei vuoti (Vuoti.kt) -->
+                                <com.the151universe.storage.Foglietto
                                     android:id="@+id/libEmpty"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_gravity="center"
-                                    android:gravity="center"
-                                    android:padding="32dp"
-                                    android:textAppearance="@style/TextAppearance.Viewer.Prose"
-                                    android:textColor="@color/ink_muted"
                                     android:visibility="gone" />
                             </FrameLayout>
                         </LinearLayout>
@@ -319,16 +370,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                             android:paddingVertical="4dp" />
                     </androidx.core.widget.NestedScrollView>
 
-                    <TextView
+                    <!-- #sg06 onda 2: il foglietto dei vuoti (Vuoti.kt): titolo, frase, via d'uscita -->
+                    <com.the151universe.storage.Foglietto
                         android:id="@+id/empty"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:gravity="center"
-                        android:padding="32dp"
-                        android:text="@string/recents_empty"
-                        android:textAppearance="@style/TextAppearance.Viewer.Prose"
-                        android:textColor="@color/ink_muted"
                         android:visibility="gone" />
                 </FrameLayout>
             </LinearLayout>

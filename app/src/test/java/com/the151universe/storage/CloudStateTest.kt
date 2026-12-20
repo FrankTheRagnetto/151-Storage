@@ -9,7 +9,7 @@ import java.io.File
 import java.nio.file.Files
 
 /**
- * (15/11): un file eliminato dal telefono e rimesso sul server con lo stesso nome restava nascosto finché la lista
+ *: un file eliminato dal telefono e rimesso sul server con lo stesso nome restava nascosto finché la lista
  * del telefono non veniva rifatta tutta (fino a 30 giorni). Una cartella letta dal vivo DOPO l'eliminazione dice la verità.
  */
 class CloudStateTest {

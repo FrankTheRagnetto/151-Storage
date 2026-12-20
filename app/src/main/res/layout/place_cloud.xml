@@ -37,6 +37,7 @@
             android:id="@+id/clFnStrip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fillViewport="true"
             android:paddingTop="4dp"
             android:fadingEdgeLength="28dp"
             android:requiresFadingEdge="horizontal"
@@ -45,11 +46,55 @@
 
             <LinearLayout
                 android:id="@+id/clFns"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingHorizontal="8dp" />
         </HorizontalScrollView>
+
+        <!-- dentro una cartella vera del cloud, il contatore, il perché a parole e i suoi gesti -->
+        <LinearLayout
+            android:id="@+id/clFolder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="6dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/clCounter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:textAppearance="@style/TextAppearance.Viewer.Label"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/clWhy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="2dp"
+                android:maxLines="6"
+                android:ellipsize="end"
+                android:textAppearance="@style/TextAppearance.Viewer.Prose"
+                android:visibility="gone" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="-8dp"
+                android:paddingTop="2dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/clFolderBtns"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp" />
+            </HorizontalScrollView>
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/clBoard"
@@ -91,23 +136,19 @@
                     android:scrollbars="vertical" />
                 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-                <ProgressBar
+                <!-- #sg06 onda 2: l'attesa calma (righe ferme, poi «Reading the cloud…»), non la rotellina -->
+                <com.the151universe.storage.Attesa
                     android:id="@+id/clSpin"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:visibility="gone" />
 
-                <TextView
+                <!-- #sg06 onda 2: il foglietto dei vuoti (Vuoti.kt): titolo, frase, via d'uscita -->
+                <com.the151universe.storage.Foglietto
                     android:id="@+id/clEmpty"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:gravity="center"
-                    android:padding="32dp"
-                    android:text="@string/folder_empty"
-                    android:textAppearance="@style/TextAppearance.Viewer.Prose"
-                    android:textColor="@color/ink_muted"
                     android:visibility="gone" />
             </FrameLayout>
         </LinearLayout>

@@ -1,8 +1,8 @@
 // Compatibilità con WebView vecchie (Chrome < 125): pdf.js 6 scrive le dimensioni delle pagine con la
-// funzione CSS round(down, X, passo). Siccome X contiene var(), il valore viene accettato al momento
+// funzione CSS round(down, X, passo). Siccome X contiene var, il valore viene accettato al momento
 // dell'assegnazione ma scartato al calcolo: la pagina resta alta 0 e il PDF appare BIANCO.
 // Visto sull'emulatore Android 15 con la WebView di fabbrica (Chrome 124): 40 pagine, tutte alte 0.
-// Qui, SOLO se round() manca, ogni stile inline che lo usa viene riscritto in calc(X) prima del
+// Qui, SOLO se round manca, ogni stile inline che lo usa viene riscritto in calc(X) prima del
 // disegno (i MutationObserver girano come microtask, prima del layout). Si perde solo
 // l'arrotondamento al pixel, non il documento.
 function stripRound(css) {

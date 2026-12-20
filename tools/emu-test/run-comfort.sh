@@ -26,7 +26,7 @@ hold() { for k in 1 2 3; do xy "$1"; [ "${X:-NONE}" != NONE ] && [ -n "${X:-}" ]
 rm -rf $DAV; M="$DAV/Photos/2026/Phone Photos/10 - October"; mkdir -p "$M" "$DAV/Photos/2025"
 cp $FIX/IMG_202610*.jpg "$M/"; cp $FIX/IMG_20261002_123000.jpg "$DAV/Photos/2025/copia.jpg"
 MMDD=$(date +%m-%d)
-# «Oggi negli anni» vero (09/10: la lista la fa il telefono dai file, non si può più dichiarare una data finta):
+# «Oggi negli anni» vero (la lista la fa il telefono dai file, non si può più dichiarare una data finta):
 # una foto senza EXIF col giorno di oggi del 2025 nel nome
 python3 -c "from PIL import Image; Image.new('RGB',(640,480),(30,90,200)).save('$DAV/Photos/2025/IMG_2025$(date +%m%d)_120000.jpg', quality=85)"
 pkill -f "rclone serve webdav $DAV" 2>/dev/null
@@ -79,7 +79,7 @@ $ADB shell am force-stop $PKG; $ADB shell am start -W -n $PKG/.MainActivity -e p
 xy "VID_20261003_1.mp4"; $ADB shell input tap $X $Y; sleep 3; tap_text Play >/dev/null; sleep 4; shot 05-video
 # mentre un video scorre uiautomator e dumpsys non sono affidabili: si guarda che il lettore di Android l'abbia aperto
 # per la nostra app (richiesta dell'audio + file del video aperto) — lo schermo si guarda nello screenshot 05-video
-# Android 8 non scrive il pacchetto ma lo uid: «requestAudioFocus() from uid/pid <uid>/…»
+# Android 8 non scrive il pacchetto ma lo uid: «requestAudioFocus from uid/pid <uid>/…»
 UID_APP=$($ADB shell dumpsys package $PKG | sed -n 's/.*userId=\([0-9]*\).*/\1/p' | head -1)
 $ADB logcat -d | grep -qE "requestAudioFocus.*(callingPack=$PKG|from uid/pid $UID_APP/)" && $ADB logcat -d | grep -q "VID_20261003_1.mp4" && ok "video coi comandi nel visore" || ko "video coi comandi nel visore"
 crashes | grep -qE "FATAL EXCEPTION" && ko "crash" || ok "nessun crash"

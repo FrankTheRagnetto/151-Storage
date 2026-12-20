@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Davanti al cloud finto, il limite di molti server WebDAV/SFTP: al massimo 10 collegamenti insieme per account
-(docs.hetzner.com/robot/storage-box/general, letto il 08/10/2026). L'undicesimo viene chiuso subito, come un rifiuto.
+(docs.cloud.com/robot/storage-box/general, letto il 08/10/2026). L'undicesimo viene chiuso subito, come un rifiuto.
 Uso: limit-proxy.py <porta-ascolto> <porta-cloud> [massimo=10]   — conta i rifiuti su stderr ("RIFIUTATO n")."""
 import socket, sys, threading
 

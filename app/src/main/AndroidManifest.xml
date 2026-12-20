@@ -96,7 +96,10 @@
         <!-- Impostazioni: posti, tipi di Docs e album da mostrare o nascondere -->
         <activity android:name=".SettingsActivity" android:exported="false" />
 
-        <!-- 151 Storage: foto e video («Apri con» da altre app, e dal nostro rullino) -->
+        <!-- 151 Storage: foto e video («Apri con» da altre app, e dal nostro rullino).
+             le foto sono TUTTE quelle di Apri.FOTO_MIME (AVIF, JPEG XL, ICO, RAW delle fotocamere…), elencate
+             una per una e mai image/*: SVG, TIFF, PSD sono documenti e li dichiara ViewerActivity; con image/* qui
+             Android mostrerebbe «151 Storage» due volte. La prova ApriTest tiene in pari manifest e tabella. -->
         <activity
             android:name=".MediaActivity"
             android:exported="true"
@@ -109,12 +112,36 @@
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:mimeType="image/jpeg" />
+                <data android:mimeType="image/jpg" />
+                <data android:mimeType="image/pjpeg" />
                 <data android:mimeType="image/png" />
+                <data android:mimeType="image/x-png" />
                 <data android:mimeType="image/webp" />
                 <data android:mimeType="image/gif" />
                 <data android:mimeType="image/heic" />
                 <data android:mimeType="image/heif" />
+                <data android:mimeType="image/heic-sequence" />
+                <data android:mimeType="image/heif-sequence" />
+                <data android:mimeType="image/avif" />
+                <data android:mimeType="image/jxl" />
                 <data android:mimeType="image/bmp" />
+                <data android:mimeType="image/x-ms-bmp" />
+                <data android:mimeType="image/x-bmp" />
+                <data android:mimeType="image/x-icon" />
+                <data android:mimeType="image/vnd.microsoft.icon" />
+                <data android:mimeType="image/x-adobe-dng" />
+                <data android:mimeType="image/x-canon-cr2" />
+                <data android:mimeType="image/x-canon-cr3" />
+                <data android:mimeType="image/x-nikon-nef" />
+                <data android:mimeType="image/x-nikon-nrw" />
+                <data android:mimeType="image/x-sony-arw" />
+                <data android:mimeType="image/x-sony-srf" />
+                <data android:mimeType="image/x-sony-sr2" />
+                <data android:mimeType="image/x-olympus-orf" />
+                <data android:mimeType="image/x-panasonic-rw2" />
+                <data android:mimeType="image/x-pentax-pef" />
+                <data android:mimeType="image/x-samsung-srw" />
+                <data android:mimeType="image/x-fuji-raf" />
                 <data android:mimeType="video/*" />
             </intent-filter>
         </activity>
@@ -387,6 +414,16 @@
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:mimeType="application/*" />
+            </intent-filter>
+
+            <!-- file SENZA tipo (un provider che non lo dice, un file:// senza estensione nota). Un filtro senza
+                 mimeType prende solo gli intent senza tipo: Resolver guarda i byte e manda foto e video a MediaActivity.
+                 Niente BROWSABLE: dal browser non arriva mai un content:// senza tipo. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
             </intent-filter>
 
             <!-- Condividi -> 151 Viewer (SEND non porta un URI nei dati: niente scheme qui). Niente foto/video. -->

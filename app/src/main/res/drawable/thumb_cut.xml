@@ -2,5 +2,5 @@
 <!-- miniatura nelle righe (spec §6): angoli tagliati da 4dp, fondo sunk mentre arriva -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="@color/acetate_sunk" />
-    <corners android:radius="4dp" />
+    <corners android:radius="@dimen/radius_cut" />
 </shape>

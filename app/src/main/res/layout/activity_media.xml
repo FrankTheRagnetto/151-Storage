@@ -24,12 +24,29 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="?attr/actionBarSize"
-            app:titleTextAppearance="@style/TextAppearance.Viewer.Title" />
+            app:titleTextAppearance="@style/TextAppearance.Viewer.Title">
+
+        </com.google.android.material.appbar.MaterialToolbar>
 
         <View
             android:id="@+id/mBand"
             android:layout_width="match_parent"
             android:layout_height="4dp" />
+
+        <!-- #jd06 la data incerta, su una riga sua sotto la testata (nella barra schiacciava il nome): il perché e il gesto; toccata apre «Fix date» -->
+        <TextView
+            android:id="@+id/mDateTag"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/scrim_label"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:text="@string/judge_date"
+            android:textAppearance="@style/TextAppearance.Viewer.Badge"
+            android:textColor="@color/on_scrim"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout

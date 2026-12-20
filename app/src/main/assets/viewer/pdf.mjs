@@ -45,7 +45,7 @@ const pdfViewer = new PDFViewer({
   findController,
   textLayerMode: 1, // testo selezionabile/copiabile + ricerca
   // Fase 1: solo lettura. Moduli mostrati come sono stampati, editor annotazioni spento.
-  // Fase 2: AnnotationMode.ENABLE_FORMS + annotationEditorMode NONE e saveDocument().
+  // Fase 2: AnnotationMode.ENABLE_FORMS + annotationEditorMode NONE e saveDocument.
   annotationMode: pdfjsLib.AnnotationMode.ENABLE,
   annotationEditorMode: pdfjsLib.AnnotationEditorType.DISABLE,
   enableHWA: true,

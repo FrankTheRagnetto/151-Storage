@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #sg06 onda 2 (scelta C): la scala unica del telefono. Le grandezze dei caratteri e i raggi stanno qui e negli stili
+     (themes.xml: TextAppearance.Viewer.*, Shape.Viewer.*); il codice e i layout li prendono da qui, mai un numero a mano.
+     Stessi gradini del PC (desktop/…/Tema.kt: Testo, Forme). -->
+<resources>
+    <!-- caratteri -->
+    <dimen name="text_display">27sp</dimen>
+    <dimen name="text_headline">25sp</dimen>
+    <dimen name="text_title_large">22sp</dimen>
+    <!-- il titolo dei dialoghi: Archivo Condensed 22, come il PC (Testo.headline) -->
+    <dimen name="text_dialog_title">22sp</dimen>
+    <dimen name="text_title">17sp</dimen>
+    <dimen name="text_title_small">15sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_prose">18sp</dimen>
+    <dimen name="text_prose_line">25sp</dimen>
+    <dimen name="text_prose_small">16sp</dimen>
+    <dimen name="text_prose_small_line">22sp</dimen>
+    <dimen name="text_label">15sp</dimen>
+    <dimen name="text_label_small">13sp</dimen>
+    <dimen name="text_button">14sp</dimen>
+    <dimen name="text_tab">14sp</dimen>
+    <dimen name="text_meta">12sp</dimen>
+    <dimen name="text_meta_large">14sp</dimen>
+    <dimen name="text_badge">11sp</dimen>
+    <dimen name="text_badge_large">13sp</dimen>
+    <!-- il bollino grande delle tessere di Docs, secondo le colonne (2, 3, 4) -->
+    <dimen name="text_tile_badge_2">26sp</dimen>
+    <dimen name="text_tile_badge_3">19sp</dimen>
+    <dimen name="text_tile_badge_4">15sp</dimen>
+
+    <!-- raggi: taglio 4 (bottoni, bollini, righe), foglio 6 (dialoghi, foglietti, linguette), tessera 8 (Docs a griglia) -->
+    <dimen name="radius_cut">4dp</dimen>
+    <dimen name="radius_leaf">6dp</dimen>
+    <dimen name="radius_tile">8dp</dimen>
+
+    <!-- il bottone dei dialoghi e dei foglietti: alto 40, come BottoneDialogo del PC -->
+    <dimen name="button_dialog_height">40dp</dimen>
+    <!-- il foglietto dei vuoti: icona 40, largo al massimo 420 -->
+    <dimen name="slip_icon">40dp</dimen>
+    <dimen name="slip_max_width">420dp</dimen>
+</resources>

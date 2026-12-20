@@ -96,7 +96,7 @@ function tarEntries(b) {
     longName = paxPath = null;
     if (type === "0" || type === "\0" || type === "7") {
       const start = data, end = Math.min(b.length, data + size);
-      out.push({ name: full.replace(/^\.\//, ""), size, read: async () => b.subarray(start, end) });
+      out.push({ name: full.replace(/^\.\//, ""), size, read: async  => b.subarray(start, end) });
     }
     p = next;
   }

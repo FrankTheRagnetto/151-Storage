@@ -159,7 +159,7 @@ async function renderEml(ctx, msg) {
 /**
  * Vista di un messaggio (EML e Outlook .msg): intestazioni, corpo HTML sanificato (o testo), immagini
  * incorporate (cid:), allegati apribili. m = { subject, rows: [[etichetta, valore]], date, dateRaw, html, plain,
- * inline: Map(cid -> { type, bytes() }), attachments: [{ name, bytes }] }
+ * inline: Map(cid -> { type, bytes }), attachments: [{ name, bytes }] }
  */
 export async function showMail({ root, util, openInner }, m) {
   await util.need("purify");

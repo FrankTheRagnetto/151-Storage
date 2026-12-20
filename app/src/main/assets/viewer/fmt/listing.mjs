@@ -1,5 +1,5 @@
 // Elenco dei file di un archivio (ZIP, 7z, RAR, tar…), raggruppati per cartella. Un tocco apre il file
-// interno con il visualizzatore giusto (openInner). entries: [{ name: "cartella/file.txt", size, read: async () => Uint8Array }]
+// interno con il visualizzatore giusto (openInner). entries: [{ name: "cartella/file.txt", size, read: async  => Uint8Array }]
 export const MAX_INNER = 48 * 1024 * 1024;
 
 export function showListing({ root, util, openInner }, entries, { title, note } = {}) {

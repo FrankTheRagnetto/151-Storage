@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Il cloud parla solo https. Unica eccezione: il server video sul telefono stesso. -->
+<!-- Il cloud parla solo https. Unica eccezione: un computer dentro Tailscale (*.ts.net). -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
+    <!-- solo via Tailscale (MagicDNS *.ts.net): il traffico è già cifrato dalla rete privata (WireGuard).
+         il nome da solo non basta (un DNS falso può mentire): chi parla http con *.ts.net accetta SOLO indirizzi
+         100.64.0.0/10 (Tailnet.dns in Tailnet.kt; il campanello di Links.kt usa Tailnet.dnsOnlyTailnet). -->
     <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">ts.net</domain>
         <!-- Il server video sul telefono stesso (LocalStream: solo 127.0.0.1, un nome a caso per video). Senza questa riga
              il lettore di Android riprovava 10 volte per 30 s e poi ripiegava sullo scaricare: ogni video del Cloud
              partiva dopo ~31 s. -->

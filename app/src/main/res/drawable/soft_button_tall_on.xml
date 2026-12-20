@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #rd13 il bottone Sort mode ACCESO nella riga del conteggio: stesso riquadro di soft_button_tall (34dp visti, 48dp da
+     toccare), pieno del verde del giudice. La tinta su soft_button non basta: il suo colore è un velo (#14…) e il verde
+     restava trasparente (telefono di prova 13/12). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="7dp"
+    android:insetBottom="7dp">
+    <selector>
+        <item android:state_pressed="true">
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/radius_leaf" />
+                <solid android:color="@color/judged_green" />
+                <stroke android:width="2dp" android:color="@color/soft_button_pressed" />
+            </shape>
+        </item>
+        <item>
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/radius_leaf" />
+                <solid android:color="@color/judged_green" />
+            </shape>
+        </item>
+    </selector>
+</inset>

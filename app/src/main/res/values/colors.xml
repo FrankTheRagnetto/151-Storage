@@ -48,4 +48,20 @@
     <color name="soft_button_edge">#291C1B18</color>
     <!-- Documenti: un colore suo, fisso — la cartellina manila; le categorie colorano il foglio sotto -->
     <color name="place_docs">#C9A46E</color> <!-- manila più chiaro di Phone -->
+    <!-- #so05 il giudizio delle cartelle: verde = giudicata da lui, blu = date vere e solo roba sua, oro = tutte e
+         due. Nomi nuovi, tinte che l'app ha già: verde come il segno «Sorted», blu del Cloud, oro della linguetta. -->
+    <color name="judged_green">@color/hue_excel</color>
+    <color name="judged_blue">@color/place_cloud</color>
+    <color name="judged_gold">@color/hue_archive</color>
+
+    <!-- #sg06 onda 2: i colori che vivevano scritti a mano nel tema, nei disegni e nel codice (stessi valori) -->
+    <color name="ripple_ink">#1F7F735C</color>          <!-- il tocco su carta (tema, linguette, scelta) -->
+    <color name="highlight_gold">#66EBB21D</color>      <!-- testo selezionato -->
+    <color name="ripple_on_light_hue">#29000000</color> <!-- il tocco sopra una tinta chiara -->
+    <color name="ripple_on_dark_hue">#33FFFFFF</color>  <!-- il tocco sopra una tinta scura -->
+    <color name="veil_check">#66000000</color>          <!-- la casella vuota sopra una foto -->
+    <color name="mark_edge">#59000000</color>           <!-- il filo dei segni sopra le foto -->
+    <color name="page_white">#FFFFFF</color>            <!-- la carta dei documenti (pagina PDF, HTML) e il testo sul nero dell'audio -->
+    <!-- il segnaposto fermo mentre si legge (righe e tessere): l'acetato incavato -->
+    <color name="placeholder">@color/seam</color>
 </resources>

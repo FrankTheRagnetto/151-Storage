@@ -224,7 +224,7 @@ function mobi({ bytes, util }) {
     if (m) return imgUrl(+m[1] - 1);
     return null;
   };
-  // MOBI 6: <img recindex="00001"> -> src segnaposto risolto da image(); filepos -> ancore
+  // MOBI 6: <img recindex="00001"> -> src segnaposto risolto da image; filepos -> ancore
   html = html.replace(/<img([^>]*?)\s(?:hi)?recindex=["']?(\d+)["']?([^>]*)>/gi, '<img$1 src="recindex:$2"$3>');
   const anchors = new Set();
   html.replace(/filepos=["']?(\d+)/gi, (_, p) => anchors.add(+p));

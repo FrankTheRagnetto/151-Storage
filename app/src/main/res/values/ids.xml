@@ -2,6 +2,8 @@
 <resources>
     <!-- «Seleziona tutto» nella barra in alto durante la selezione, in tutti i posti -->
     <item name="sel_all" type="id" />
+    <!-- res/menu/places.xml: il Cloud di Proton senza unità aperta (solo account e scollega) -->
+    <item name="g_proton" type="id" />
     <!-- Motion (Widgets.kt): una vista che sta sparendo; l'animazione della scala in corso -->
     <item name="motion_hiding" type="id" />
     <item name="motion_scale" type="id" />

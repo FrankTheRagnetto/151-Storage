@@ -48,6 +48,40 @@
             app:tint="@color/on_hue_dark" />
     </FrameLayout>
 
+    <!-- #so05 ✓ «vista dall'utente» (A), a sinistra della stella / nuvola -->
+    <FrameLayout
+        android:id="@+id/seenMark"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="4dp"
+        android:background="@drawable/seen_mark"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_check"
+            app:tint="@color/on_hue_light" />
+    </FrameLayout>
+
+    <!-- il video di una Live Photo, accanto alla sua foto: «LIVE», come il PC -->
+    <TextView
+        android:id="@+id/liveMark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="4dp"
+        android:background="@color/judged_gold"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="1dp"
+        android:text="LIVE"
+        android:textAppearance="@style/TextAppearance.Viewer.Badge"
+        android:textColor="@color/on_hue_dark"
+        android:visibility="gone" />
+
     <ImageView
         android:id="@+id/check"
         android:layout_width="22dp"

@@ -3,7 +3,7 @@
 # Il risultato e' versionato nel repo: la build Android non usa mai la rete.
 # Ogni pacchetto npm e' controllato con l'integrity sha512 dichiarata dal registry.
 # SheetJS non sta su npm (la versione su npm e' ferma e vulnerabile): si prende dal CDN ufficiale
-# cdn.sheetjs.com e lo sha256 qui sotto e' quello misurato al primo download (30/09/2026).
+# cdn.sheetjs.com e lo sha256 qui sotto e' quello misurato al primo download.
 # Uso: bash tools/fetch-libs.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

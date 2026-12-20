@@ -77,15 +77,12 @@
                 android:scrollbarStyle="outsideOverlay"
                 android:scrollbars="vertical" />
 
-            <TextView
+            <!-- #sg06 onda 2: il foglietto dei vuoti (Vuoti.kt): titolo, frase, via d'uscita -->
+            <com.the151universe.storage.Foglietto
                 android:id="@+id/phEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:gravity="center"
-                android:padding="32dp"
-                android:textAppearance="@style/TextAppearance.Viewer.Prose"
-                android:textColor="@color/ink_muted"
                 android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>

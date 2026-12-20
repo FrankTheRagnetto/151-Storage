@@ -15,9 +15,11 @@ class FreniTest {
 
     // ---- giro delle anteprime
 
-    @Test fun dopoGiroInteroAspetta10Minuti() {
-        assertFalse(Freni.sweepDue(now, true, doneAt = now - 5 * min, triedAt = 0))
-        assertTrue(Freni.sweepDue(now, true, doneAt = now - 11 * min, triedAt = 0))
+    /** Prima: 10 minuti, la notifica «Making cloud previews» quasi a ogni apertura. */
+    @Test fun dopoGiroInteroAspetta6Ore() {
+        assertFalse(Freni.sweepDue(now, true, doneAt = now - 11 * min, triedAt = 0))
+        assertFalse(Freni.sweepDue(now, true, doneAt = now - 5 * h, triedAt = 0))
+        assertTrue(Freni.sweepDue(now, true, doneAt = now - 6 * h - 1, triedAt = 0))
     }
 
     /** Prima: un giro a metà non scriveva niente e il giro ripartiva a OGNI apertura. */
@@ -29,7 +31,15 @@ class FreniTest {
     }
 
     @Test fun giroAMetaPiuVecchioDelGiroInteroNonConta() {
-        assertTrue(Freni.sweepDue(now, true, doneAt = now - 20 * min, triedAt = now - 2 * h))
+        assertTrue(Freni.sweepDue(now, true, doneAt = now - 7 * h, triedAt = now - 8 * h))
+    }
+
+    /** #9n69 — prima: app aggiornata con una lista dei doppioni di forma vecchia, rifatta solo dopo 6 ore (telefono: pagina di
+     *  manga da sola in Duplicates). Ora subito; ma un giro a metà appena tentato frena anche lei. */
+    @Test fun listaVecchiaParteSubito() {
+        assertTrue(Freni.sweepDue(now, true, doneAt = now - 11 * min, triedAt = 0, listaVecchia = true))
+        assertFalse(Freni.sweepDue(now, true, doneAt = now - 3 * day, triedAt = now - 1 * min, listaVecchia = true))
+        assertFalse(Freni.sweepDue(now, true, doneAt = now - 11 * min, triedAt = 0, listaVecchia = false))
     }
 
     @Test fun cloudNuovoParteSubito() {
@@ -57,6 +67,17 @@ class FreniTest {
     /** Spostato: stessi numero, byte e date; cambia solo il percorso. */
     @Test fun fileSpostatoCambiaImpronta() {
         assertNotEquals(Freni.fingerprint(base), Freni.fingerprint(listOf(base[0], e("Photos/z.jpg", 1000, 50), base[2])))
+    }
+
+    /** Prima: ogni nota del vault collegato cambiava l'impronta e il giro ripassava 203.000 file. */
+    @Test fun cartellaCollegataENascostiNonCambianoImpronta() {
+        val vault = "Documents/Vault"
+        val withVault = base + e(vault, -1, 10, dir = true) + e("$vault/note.md", 10, 10)
+        val noteChanged = base + e(vault, -1, 99, dir = true) + e("$vault/note.md", 12, 99) + e("$vault/new.md", 3, 99)
+        assertEquals(Freni.fingerprint(withVault, listOf(vault)), Freni.fingerprint(noteChanged, listOf("/$vault/")))
+        assertEquals(Freni.fingerprint(base), Freni.fingerprint(base + e("Photos/.151-ping.json", 5, 999) + e(".trash/x/a.jpg", 1000, 999)))
+        // una cartella che comincia solo come quella collegata conta ancora
+        assertNotEquals(Freni.fingerprint(base, listOf(vault)), Freni.fingerprint(base + e("${vault}2/a.jpg", 1, 1), listOf(vault)))
     }
 
     // ---- file che fallisce

@@ -32,8 +32,7 @@
                 android:gravity="center"
                 android:importantForAccessibility="no"
                 android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.Viewer.Badge"
-                android:textSize="13sp" />
+                android:textAppearance="@style/TextAppearance.Viewer.Badge.Large" />
 
             <TextView
                 android:id="@+id/msgTitle"
